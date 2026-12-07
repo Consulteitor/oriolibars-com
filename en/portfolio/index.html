@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@300..700&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected Work | Oriol Ibars</title>
+<meta name="description" content="Selected product work and independent projects by Oriol Ibars.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+
+<style>
+/* =========================================================
+   Oriol Ibars — portfolio
+   ========================================================= */
+
+:root {
+  --paper: #F2EEE6;
+  --ink:   #0E0D0B;
+  --ink-2: #1A1815;
+  --dim:   #8A8477;
+  --rule:  rgba(14,13,11,.16);
+  --rule-strong: rgba(14,13,11,.5);
+  --accent: #FF5B14;
+
+  --font-display: 'Fraunces', 'Times New Roman', serif;
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --maxw: 1440px;
+  --pad-x: clamp(20px, 4vw, 64px);
+
+  --fs-hero:    clamp(56px, 14vw, 220px);
+  --fs-lg:      clamp(30px, 5vw, 72px);
+  --fs-md:      clamp(22px, 2.6vw, 40px);
+  --fs-body:    clamp(17px, 1.25vw, 21px);
+  --fs-small:   clamp(12px, 0.9vw, 13px);
+
+  --ease: cubic-bezier(.2,.7,.15,1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  font-feature-settings: "ss01","ss02","cv11","calt";
+}
+
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: .35;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(rgba(14,13,11,.035) 1px, transparent 1px),
+    radial-gradient(rgba(14,13,11,.025) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+em { font-style: italic; }
+strong { font-weight: 600; }
+button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+img { display: block; width: 100%; height: auto; }
+
+/* ============ NAV ============ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 18px var(--pad-x);
+  background: color-mix(in oklab, var(--paper) 86%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: .02em;
+}
+.nav__brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  font-style: italic;
+}
+.nav__links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+.nav__link {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: .04em;
+  color: var(--dim);
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav__link:hover { color: var(--ink); }
+.nav__link.is-active { color: var(--ink); font-weight: 600; }
+.nav__cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.nav__cta:hover { background: var(--ink); color: var(--paper); }
+
+.nav__status {
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono); font-size: var(--fs-small); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--dim);
+}
+.nav__led {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  animation: breathe 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .3; transform: scale(.65); }
+}
+
+.nav__burger {
+  display: none;
+  flex-direction: column; justify-content: center; gap: 5px;
+  width: 36px; height: 36px; padding: 6px;
+  cursor: pointer; background: none; border: none; color: inherit;
+}
+.nav__burger span {
+  display: block; height: 1.5px; background: var(--ink);
+  transition: transform .3s var(--ease), opacity .2s;
+}
+.nav--open .nav__burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav--open .nav__burger span:nth-child(2) { opacity: 0; }
+.nav--open .nav__burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.nav__drawer {
+  display: none; position: fixed; inset: 0; z-index: 149;
+  background: var(--paper); flex-direction: column;
+  align-items: center; justify-content: center; gap: 36px;
+  padding: 80px 40px 60px;
+}
+.nav--open .nav__drawer { display: flex; }
+.nav__drawer-link {
+  font-family: var(--font-display); font-style: italic; font-weight: 400;
+  font-size: clamp(32px, 10vw, 56px); letter-spacing: -0.03em;
+  color: var(--ink); text-decoration: none; transition: color .2s;
+}
+.nav__drawer-link:hover, .nav__drawer-link.is-active { color: var(--accent); }
+.nav__drawer-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 26px; border: 1px solid var(--ink);
+  font-family: var(--font-mono); font-size: var(--fs-small);
+  letter-spacing: .06em; text-transform: uppercase;
+  transition: background .25s, color .25s;
+}
+.nav__drawer-cta:hover { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 960px) {
+  .nav__status { display: none; }
+}
+@media (max-width: 720px) {
+  .nav { grid-template-columns: 1fr auto; gap: 12px; padding: 14px 20px; }
+  .nav__links { display: none; }
+  .nav__cta { display: none; }
+  .nav__burger { display: flex; }
+}
+
+/* ============ LAYOUT / SECTIONS ============ */
+main { padding-top: 0; position: relative; z-index: 2; }
+
+.section {
+  position: relative;
+  padding: clamp(100px, 12vh, 180px) var(--pad-x);
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.section + .section {
+  border-top: 1px solid var(--rule);
+}
+
+.section__tag {
+  position: absolute;
+  top: clamp(72px, 9vh, 100px);
+  left: var(--pad-x);
+  right: var(--pad-x);
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--dim);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.section__tag span:first-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: var(--fs-lg);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 0 0 clamp(40px, 6vh, 88px);
+  color: var(--ink);
+}
+
+.mono { font-family: var(--font-mono); letter-spacing: .01em; }
+.small { font-size: var(--fs-small); }
+.dim { color: var(--dim); }
+.accent { color: var(--accent); }
+
+/* ============ REVEAL ============ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .9s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ §01 HERO ============ */
+.hero {
+  min-height: 72vh;
+  padding-top: clamp(140px, 22vh, 240px);
+  padding-bottom: clamp(60px, 10vh, 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.hero__headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(48px, 10vw, 160px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin: 0;
+  font-variation-settings: "SOFT" 30, "opsz" 144;
+}
+.hero__headline .line { display: block; }
+.hero__headline .line--italic {
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 80, "opsz" 144;
+}
+.hero__sub {
+  margin-top: clamp(28px, 5vh, 56px);
+  max-width: 560px;
+  color: var(--dim);
+}
+.hero__sub .pop { color: var(--ink); }
+
+/* ============ CARDS ============ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(32px, 4vw, 64px) clamp(24px, 3vw, 48px);
+}
+@media (max-width: 880px) {
+  .grid { grid-template-columns: 1fr; }
+}
+.grid--feature { grid-template-columns: 1fr; }
+.grid + .grid { margin-top: clamp(32px, 4vw, 64px); }
+
+.card { min-width: 0; }
+
+.card__shot {
+  display: block;
+  border: 1px solid var(--rule-strong);
+  background: #fff;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.card__shot:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+.card__bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--dim);
+}
+.card__dots { letter-spacing: 3px; font-size: 8px; color: var(--rule-strong); }
+.card__url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card__shot:hover .card__url { color: var(--accent); }
+
+.card__img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+.card__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  margin-top: 18px;
+}
+.card__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-md);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+.card__meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--dim);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.card__desc {
+  margin-top: 10px;
+  max-width: 60ch;
+  color: var(--ink-2);
+}
+.card__desc .dim { color: var(--dim); }
+
+/* feature card (Dogfy) */
+.card--feature .card__img { aspect-ratio: auto; }
+.card--feature .card__title { font-size: var(--fs-lg); }
+
+/* ============ CTA ============ */
+.cta {
+  text-align: left;
+}
+.cta__line {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 110px);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  margin: 0;
+}
+.cta__line--accent { color: var(--accent); font-style: italic; font-weight: 400; }
+.cta__btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-top: clamp(28px, 5vh, 48px);
+  padding: 18px 32px;
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.cta__btn:hover { background: var(--ink); color: var(--paper); }
+
+/* Public case diagram, not a client interface. */
+.case-flow { display:grid; gap:clamp(12px,2vw,24px); padding:clamp(20px,4vw,48px); background:var(--paper); }
+.case-flow__label { font-family:var(--font-mono); color:var(--ink-2); font-size:var(--fs-small); letter-spacing:.08em; text-transform:uppercase; }
+.case-flow__steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.case-flow__step { display:grid; align-content:start; gap:4px; background:#fff; border:1px solid var(--rule); padding:clamp(9px,1.8vw,22px); }
+.case-flow__step small { font-family:var(--font-mono); color:var(--ink-2); font-size:var(--fs-small); }
+.case-flow__step b { font-size:clamp(15px,2vw,25px); line-height:1.15; }
+.card__shot:focus-visible { outline-offset:3px; }
+@media(max-width:520px) { .card__head { flex-wrap:wrap; gap:6px; } .card__meta { white-space:normal; } }
+
+/* ============ FOOTER ============ */
+.foot {
+  border-top: 1px solid var(--rule);
+  padding: 32px var(--pad-x) 44px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.foot__row {
+  display: flex; flex-wrap: wrap; gap: 12px 32px;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--ink);
+}
+.card__extra { text-decoration: underline; text-underline-offset: .15em; }
+.skip { position: fixed; z-index: 99; top: 8px; left: 8px; padding: 8px 12px; color: var(--paper); background: var(--ink); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; } [data-reveal] { opacity: 1; transform:none; transition:none; } }
+</style>
+<noscript><style>[data-reveal] { opacity:1; transform:none; }</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#content">Skip to content</a>
+<!-- Nav -->
+<nav class="nav" aria-label="Primary navigation">
+  <a href="/en/" class="nav__brand"><span>Oriol Ibars</span></a>
+  <div class="nav__links">
+    <a href="/en/portfolio/" class="nav__link is-active" aria-current="page">Portfolio</a>
+    <a href="https://refferable.com" class="nav__link">Refferable</a>
+    <a href="/en/contact/" class="nav__link">Contact</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:20px;">
+    <span class="nav__status"><span class="nav__led" aria-hidden="true"></span>Available</span>
+    <a href="/en/contact/" class="nav__cta">Let’s talk <span aria-hidden="true">→</span></a>
+    <button class="nav__burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__drawer" id="nav-drawer" aria-hidden="true">
+    <a href="/en/portfolio/" class="nav__drawer-link is-active" aria-current="page">Portfolio</a>
+    <a href="https://refferable.com" class="nav__drawer-link">Refferable</a>
+    <a href="/en/contact/" class="nav__drawer-link">Contact</a>
+    <a href="/en/contact/" class="nav__drawer-cta">Let’s talk →</a>
+  </div>
+</nav>
+
+<main id="content">
+
+  <!-- §01 HERO -->
+  <section class="hero section" id="top">
+    <div class="section__tag"><span>§01</span><span>Portfolio</span></div>
+
+    <h1 class="hero__headline">
+      <span class="line" data-reveal>Work.</span>
+      <span class="line line--italic" data-reveal>And experiments.</span>
+    </h1>
+
+    <div class="hero__sub">
+      <p data-reveal>Selected product work in commerce, banking and travel, alongside the things I build on my own.</p>
+      <p class="pop" data-reveal>A visual, a live link and a few lines. No forty-page case studies.</p>
+    </div>
+  </section>
+
+  <!-- §02 TRABAJO -->
+  <section class="section" id="work">
+    <div class="section__tag"><span>§02</span><span>Work</span></div>
+
+    <h2 class="section__title" data-reveal>Selected product work</h2>
+
+    <div class="grid grid--feature">
+      <article class="card card--feature" data-reveal>
+        <a class="card__shot" href="https://onoratoai.com/" target="_blank" rel="noopener" aria-label="Visit the Onorato AI website">
+          <span class="card__bar"><span class="card__dots" aria-hidden="true">●●●</span><span class="card__url">onoratoai.com</span></span>
+          <div class="case-flow">
+            <span class="case-flow__label">Family buying journey · Prototype concept</span>
+            <div class="case-flow__steps">
+              <span class="case-flow__step"><small>01</small><b>Understand the need</b></span>
+              <span class="case-flow__step"><small>02</small><b>Make it personal</b></span>
+              <span class="case-flow__step"><small>03</small><b>Decide together</b></span>
+            </div>
+          </div>
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Onorato AI</h3>
+          <span class="card__meta">Product strategy · UX prototyping</span>
+        </div>
+        <p class="card__desc">The person buying a voice companion for an older adult often isn’t the person who will use it. I used customer research to map how families make that decision, then prototyped a homepage, a landing page focused on falls, and a mobile wizard that ends with a personalised proposal families can share on WhatsApp.</p>
+      </article>
+    </div>
+
+    <div class="grid grid--feature">
+      <article class="card card--feature" data-reveal>
+        <a class="card__shot" href="https://www.dogfydiet.com" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">dogfydiet.com</span></span>
+          <img class="card__img" src="/portfolio/img/dogfydiet.jpg" alt="Dogfy Diet homepage" loading="eager">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Dogfy Diet</h3>
+          <span class="card__meta">Product leadership · D2C subscriptions</span>
+        </div>
+        <p class="card__desc">Fresh dog food delivered on subscription. I led Product and Design, from acquisition and checkout to subscription self-service and AI-assisted customer support.</p>
+      </article>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://bookish.org" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">bookish.org</span></span>
+          <img class="card__img" src="/portfolio/img/bookish.jpg" alt="Bookish homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Bookish</h3>
+          <span class="card__meta">Books · Ecommerce</span>
+        </div>
+        <p class="card__desc">An online marketplace for independent bookshops. I led Product and worked on making it easier for readers to discover and buy books.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://www.vueling.com/en" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">vueling.com</span></span>
+          <img class="card__img" src="/portfolio/img/vueling.jpg" alt="Vueling homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Vueling</h3>
+          <span class="card__meta">Travel</span>
+        </div>
+        <p class="card__desc">An airline booking funnel: high traffic, tight margins and a good reason to care about every point of conversion.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://www.bancsabadell.com" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">bancsabadell.com</span></span>
+          <img class="card__img" src="/portfolio/img/bancsabadell.jpg" alt="Banco Sabadell homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Banco Sabadell</h3>
+          <span class="card__meta">Banking</span>
+        </div>
+        <p class="card__desc">I coordinated 16 product owners across a digital portfolio of more than 180 products, balancing customer needs, business priorities and regulatory constraints.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- §03 EXPERIMENTOS -->
+  <section class="section" id="experiments">
+    <div class="section__tag"><span>§03</span><span>Experiments</span></div>
+
+    <h2 class="section__title" data-reveal>Things I build on my own</h2>
+
+    <div class="grid">
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://singularityradar.com" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">singularityradar.com</span></span>
+          <img class="card__img" src="/portfolio/img/singularityradar.jpg" alt="Singularity Radar homepage" loading="eager">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Singularity Radar</h3>
+          <span class="card__meta">AI · Editorial</span>
+        </div>
+        <p class="card__desc">Tracks evidence across AI, autonomy, computing and robotics. An index built from published signals, not armchair predictions.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://topcerdanya.com" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">topcerdanya.com</span></span>
+          <img class="card__img" src="/portfolio/img/topcerdanya.jpg" alt="TopCerdanya homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Top.Cerdanya</h3>
+          <span class="card__meta">Local information</span>
+        </div>
+        <p class="card__desc">An independent guide to the Cerdanya, with local events, live road conditions and practical tools. Its <a class="card__extra" href="https://neu.topcerdanya.com/">snow service</a> turns resort updates into a daily briefing for people deciding where to ski.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://elboldemiperro.vercel.app" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">elboldemiperro.vercel.app</span></span>
+          <img class="card__img" src="/portfolio/img/elboldemiperro.jpg" alt="El bol de mi perro homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">El bol de mi perro</h3>
+          <span class="card__meta">Lead gen</span>
+        </div>
+        <p class="card__desc">A dog-food calculator. Tell it about your dog to get feeding estimates and compare buying options.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://tuindicativo.com" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">tuindicativo.com</span></span>
+          <img class="card__img" src="/portfolio/img/tuindicativo.jpg" alt="Tu Indicativo homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Tu Indicativo</h3>
+          <span class="card__meta">Education</span>
+        </div>
+        <p class="card__desc">Study notes, quizzes and mock exams for Spain’s amateur radio licence. Practice at your own pace.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://cerdanya-concierge.vercel.app" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">cerdanya-concierge.vercel.app</span></span>
+          <img class="card__img" src="/portfolio/img/conciergecerdanya.jpg" alt="Cerdanya Concierge homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Cerdanya Concierge</h3>
+          <span class="card__meta">Concierge service</span>
+        </div>
+        <p class="card__desc">A service concept for looking after second homes in the Cerdanya while their owners are away.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://elroast.com" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">elroast.com</span></span>
+          <img class="card__img" src="/portfolio/img/elroast.jpg" alt="El Roast homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">El Roast</h3>
+          <span class="card__meta">AI · Conversion</span>
+        </div>
+        <p class="card__desc">Paste a URL to get a blunt, AI-assisted review of what might be getting in the way of conversion. No email required.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <a class="card__shot" href="https://refferable.com" target="_blank" rel="noopener">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">refferable.com</span></span>
+          <img class="card__img" src="/portfolio/img/refferable.jpg" alt="Refferable homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">Refferable</h3>
+          <span class="card__meta">AI search · Advisory</span>
+        </div>
+        <p class="card__desc">Helps B2B brands understand how they appear in AI-generated answers. Includes a checker for what AI tools say about a brand.</p>
+      </article>
+
+      <article class="card" data-reveal>
+        <a class="card__shot" href="/en/">
+          <span class="card__bar"><span class="card__dots">●●●</span><span class="card__url">oriolibars.com</span></span>
+          <img class="card__img" src="/portfolio/img/oriolibars.jpg" alt="oriolibars.com homepage" loading="lazy">
+        </a>
+        <div class="card__head">
+          <h3 class="card__title">This site</h3>
+          <span class="card__meta">One-pager</span>
+        </div>
+        <p class="card__desc">A typographic one-pager in plain HTML. No framework and not much to break on a Sunday night.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- §04 CTA -->
+  <section class="section cta" id="contact">
+    <div class="section__tag"><span>§04</span><span>Contact</span></div>
+
+    <p class="cta__line" data-reveal>Something worth</p>
+    <p class="cta__line cta__line--accent" data-reveal>talking about?</p>
+
+    <a class="cta__btn" href="https://calendly.com/oriolibars/30min" target="_blank" rel="noopener" data-reveal>
+      <span>Book a 30-minute conversation</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <footer class="foot">
+    <div class="foot__row">
+      <span>© 2026 Oriol Ibars</span>
+      <span class="dim">25 years. 250 projects. Looking where others don’t.</span>
+      <span class="mono small dim">v.2026.09</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ===== Reveal on scroll ===== */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  revealEls.forEach((el) => {
+    const parent = el.parentElement;
+    if (!parent) return;
+    const siblings = Array.from(parent.querySelectorAll(':scope > [data-reveal]'));
+    const idx = siblings.indexOf(el);
+    if (idx > 0) el.style.setProperty('--reveal-delay', (idx * 90) + 'ms');
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+  function startReveals() {
+    revealEls.forEach((el) => io.observe(el));
+  }
+  startReveals();
+
+  /* ===== Hamburger / drawer ===== */
+  const burger = document.getElementById('nav-burger');
+  const drawer = document.getElementById('nav-drawer');
+  const navEl = document.querySelector('.nav');
+  if (burger && drawer && navEl) {
+    burger.addEventListener('click', () => {
+      const open = navEl.classList.toggle('nav--open');
+      burger.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    drawer.querySelectorAll('a').forEach(el => {
+      el.addEventListener('click', () => {
+        navEl.classList.remove('nav--open');
+        burger.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
